@@ -1,0 +1,148 @@
+<!doctype html>
+<html
+  lang="vi"
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+  th:fragment="layout(pageTitle, content)"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#143e36" />
+    <title th:text="${pageTitle + ' | Cún Cưng'}">Cún Cưng</title>
+    <link rel="icon" href="/images/brand.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="/vendor/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="/css/fonts.css" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/experience.css" />
+  </head>
+  <body class="public-site">
+    <a class="skip-link" href="#main-content">Đến nội dung chính</a>
+    <div class="announcement">
+      <div class="container">
+        <span
+          ><i aria-hidden="true" class="bi bi-geo-alt"></i> Bình Thạnh, TP. Hồ
+          Chí Minh</span
+        ><span
+          ><span class="status-dot"></span> Mở cửa 08:00 – 20:00 mỗi ngày</span
+        >
+      </div>
+    </div>
+    <nav
+      class="navbar navbar-expand-lg sticky-top site-nav"
+      aria-label="Điều hướng chính"
+    >
+      <div class="container">
+        <a class="navbar-brand brand-logo" href="/"
+          ><span class="brand-symbol" aria-hidden="true"
+            ><i aria-hidden="true" class="bi bi-heart-pulse-fill"></i></span
+          ><span>Cún Cưng<small>CHĂM SÓC TỪ YÊU THƯƠNG</small></span></a
+        >
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+          aria-controls="mainNavbar"
+          aria-expanded="false"
+          aria-label="Mở menu"
+        >
+          <i aria-hidden="true" class="bi bi-list"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav mx-auto gap-lg-3">
+            <li><a class="nav-link" href="/">Trang chủ</a></li>
+            <li><a class="nav-link" href="/services">Khám &amp; Spa</a></li>
+            <li><a class="nav-link" href="/products">Cửa hàng</a></li>
+            <li><a class="nav-link" href="/pets">Thú cưng</a></li>
+          </ul>
+          <div class="nav-actions" sec:authorize="isAnonymous()">
+            <a href="/login" class="nav-login"
+              >Đăng nhập
+              <i aria-hidden="true" class="bi bi-arrow-up-right"></i></a
+            ><a href="/booking" class="btn btn-cuncung"
+              >Đặt lịch <i aria-hidden="true" class="bi bi-arrow-right ms-2"></i
+            ></a>
+          </div>
+          <div class="nav-actions" sec:authorize="isAuthenticated()">
+            <a
+              sec:authorize="hasRole('ADMIN')"
+              href="/admin/operations"
+              class="nav-login"
+              >Điều phối</a
+            ><a
+              sec:authorize="hasRole('DOCTOR')"
+              href="/doctor/operations"
+              class="nav-login"
+              >Lịch khám</a
+            ><a
+              sec:authorize="hasRole('CUSTOMER')"
+              href="/customer/appointments"
+              class="nav-login"
+              >Lịch hẹn của tôi</a
+            ><a href="/booking" class="btn btn-cuncung"
+              >Đặt lịch <i aria-hidden="true" class="bi bi-plus-lg ms-2"></i
+            ></a>
+            <form action="/logout" th:action="@{/logout}" method="post">
+              <button class="icon-button" aria-label="Đăng xuất">
+                <i aria-hidden="true" class="bi bi-box-arrow-right"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <main id="main-content" class="public-main">
+      <div class="container">
+        <div th:replace="~{layout/fragments/alerts :: flashAlerts}"></div>
+        <div th:replace="${content}"></div>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-5">
+            <a class="brand-logo footer-brand" href="/"
+              ><span class="brand-symbol" aria-hidden="true"
+                ><i aria-hidden="true" class="bi bi-heart-pulse-fill"></i></span
+              ><span>Cún Cưng<small>CHĂM SÓC TỪ YÊU THƯƠNG</small></span></a
+            >
+            <p class="footer-description">
+              Một nơi an tâm gửi gắm.<br />Một hành trình chăm sóc dài lâu.
+            </p>
+            <span class="footer-pill"
+              ><i aria-hidden="true" class="bi bi-heart"></i> Dành cho những
+              người bạn nhỏ</span
+            >
+          </div>
+          <div class="col-6 col-lg-3">
+            <h2>Khám phá</h2>
+            <a href="/services">Khám sức khỏe &amp; Spa</a
+            ><a href="/booking">Đặt lịch chăm sóc</a
+            ><a href="/customer/medical-records">Hồ sơ sức khỏe</a
+            ><a href="/products">Sản phẩm chăm sóc</a>
+          </div>
+          <div class="col-6 col-lg-4">
+            <h2>Ghé Cún Cưng</h2>
+            <p>475A Điện Biên Phủ<br />Bình Thạnh, TP. Hồ Chí Minh</p>
+            <p>08:00 – 20:00<br />Thứ Hai đến Chủ Nhật</p>
+            <a href="/booking" class="footer-cta"
+              >Hẹn gặp bạn và bé
+              <i aria-hidden="true" class="bi bi-arrow-up-right"></i
+            ></a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Cún Cưng</span
+          ><span>Chăm sóc tận tâm. Đồng hành mỗi ngày.</span>
+        </div>
+      </div>
+    </footer>
+    <button class="back-top icon-button" aria-label="Về đầu trang">
+      <i aria-hidden="true" class="bi bi-arrow-up"></i>
+    </button>
+    <script src="/vendor/bootstrap.bundle.min.js" defer></script>
+    <script src="/js/app.js" defer></script>
+  </body>
+</html>
