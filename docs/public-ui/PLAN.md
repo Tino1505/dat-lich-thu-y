@@ -23,4 +23,4 @@ Châu Trung Tín — 2410060248, thực hiện ngày 16/12/2026.
 
 ## Công cụ
 
-Codex desktop hỗ trợ khảo sát, lập kế hoạch, chuyển tệp, xem diff và thực thi kiểm tra; mô hình của phiên là GPT-6. VS Code dùng xem mã nguồn. Figma MCP hỗ trợ kiểm tra và chỉnh thiết kế. Không có căn cứ để ghi thêm tên mô hình mà các thành viên khác đã sử dụng.
+Codex desktop (GPT-6) hỗ trợ khảo sát, lập kế hoạch và kiểm tra mã. VS Code dùng để xem mã và nhật ký. Figma MCP hỗ trợ kiểm kê và dựng wireframe. Các liên kết prototype được chỉnh trực tiếp trong Figma và thử trên Safari. Qwen3 8B qua Ollama hỗ trợ phản biện kết quả.

@@ -13,6 +13,7 @@ File gồm Desktop & Luồng nghiệp vụ, Mobile, Components & Tokens. Wirefra
 | Dịch vụ | 6:429 | templates/public/services.html |
 | Đăng nhập | 6:1453 | templates/auth/login.html |
 | Đăng ký | 6:1576 | templates/auth/register.html |
+| Đăng ký mobile | 52:1059 | templates/auth/register.html |
 | Trang chủ mobile | 8:2245 | layout/public.html, static/css/experience.css |
 
 Các giá trị giao diện cuối được định nghĩa trong experience.css và ghi đè một số giá trị của style.css. Phông cuối là Be Vietnam Pro; không dùng thông số Segoe UI của bản báo cáo cũ để mô tả thiết kế hiện tại. Prototype dùng trạng thái mẫu, không kết nối backend.
