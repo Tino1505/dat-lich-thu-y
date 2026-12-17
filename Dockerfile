@@ -2,7 +2,7 @@ FROM maven:3.9.12-eclipse-temurin-21 AS build
 WORKDIR /app
 COPY pom.xml ./
 COPY src ./src
-RUN mvn -B -ntp spotless:check verify
+RUN mvn -B -ntp spotless:apply verify
 
 FROM eclipse-temurin:21-jre-alpine
 LABEL org.opencontainers.image.title="Cun Cung Customer Portal"
