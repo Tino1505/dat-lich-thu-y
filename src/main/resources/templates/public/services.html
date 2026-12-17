@@ -1,0 +1,92 @@
+<!doctype html>
+<html
+  lang="vi"
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{layout/public :: layout('Khám sức khỏe & Spa', ~{::section})}"
+>
+  <body>
+    <section>
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">CHĂM SÓC THEO NHU CẦU CỦA BÉ</span>
+          <h1 class="display-5 mt-3">
+            Khỏe mạnh bên trong.<br />Xinh xắn bên ngoài.
+          </h1>
+          <p class="text-muted mt-3">
+            Chọn dịch vụ, xem chi phí và tìm khung giờ phù hợp.
+          </p>
+        </div>
+        <a href="/booking" class="btn btn-cuncung"
+          >Đặt lịch chăm sóc
+          <i aria-hidden="true" class="bi bi-arrow-up-right ms-2"></i
+        ></a>
+      </div>
+      <div id="vet-services" class="home-section pt-3">
+        <span class="eyebrow">THĂM KHÁM &amp; TƯ VẤN</span>
+        <h2 class="fs-3 mt-2 mb-4">Sức khỏe được quan tâm</h2>
+        <div class="service-editorial-grid">
+          <a
+            th:each="service : ${vetServices}"
+            th:href="@{/booking(serviceId=${service.id})}"
+            class="editorial-service"
+            ><div class="service-image">
+              <img
+                th:src="${service.imageUrl}"
+                th:alt="${service.name}"
+                loading="lazy"
+              /><span
+                class="service-time"
+                th:text="${service.durationMinutes + ' phút'}"
+              ></span
+              ><span class="service-arrow"
+                ><i aria-hidden="true" class="bi bi-arrow-up-right"></i
+              ></span>
+            </div>
+            <div class="service-info">
+              <h3 th:text="${service.name}"></h3>
+              <p class="small text-muted" th:text="${service.description}"></p>
+              <div class="service-price">
+                <span>Chi phí</span
+                ><strong
+                  th:text="${#numbers.formatDecimal(service.price,0,'POINT',0,'COMMA') + 'đ'}"
+                ></strong>
+              </div></div
+          ></a>
+        </div>
+      </div>
+      <div id="spa-services" class="home-section pt-0">
+        <span class="eyebrow">SẠCH THƠM &amp; THƯ GIÃN</span>
+        <h2 class="fs-3 mt-2 mb-4">Một buổi Spa thật dễ chịu</h2>
+        <div class="service-editorial-grid">
+          <a
+            th:each="service : ${groomingServices}"
+            th:href="@{/booking(serviceId=${service.id})}"
+            class="editorial-service"
+            ><div class="service-image">
+              <img
+                th:src="${service.imageUrl}"
+                th:alt="${service.name}"
+                loading="lazy"
+              /><span
+                class="service-time"
+                th:text="${service.durationMinutes + ' phút'}"
+              ></span
+              ><span class="service-arrow"
+                ><i aria-hidden="true" class="bi bi-arrow-up-right"></i
+              ></span>
+            </div>
+            <div class="service-info">
+              <h3 th:text="${service.name}"></h3>
+              <p class="small text-muted" th:text="${service.description}"></p>
+              <div class="service-price">
+                <span>Chi phí</span
+                ><strong
+                  th:text="${#numbers.formatDecimal(service.price,0,'POINT',0,'COMMA') + 'đ'}"
+                ></strong>
+              </div></div
+          ></a>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
