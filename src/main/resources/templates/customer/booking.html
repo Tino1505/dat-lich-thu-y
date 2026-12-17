@@ -1,0 +1,1083 @@
+<!doctype html>
+<html
+  lang="vi"
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{layout/customer :: layout('Đặt lịch hẹn (Khám bệnh & Spa Grooming)', ~{::section})}"
+>
+  <body>
+    <a class="skip-link" href="#main-content">Đến nội dung chính</a>
+    <section
+      class="booking-shell"
+      th:attr="data-min-date=${minBookingDate},data-max-date=${maxBookingDate},data-has-pets=${!#lists.isEmpty(pets)},data-phone-verified=${user.phoneVerified}"
+    >
+      <div
+        class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4"
+      >
+        <h3
+          class="fw-bold mb-0"
+          style="color: #263b35"
+          th:text="#{booking.page.title}"
+        >
+          Đặt lịch hẹn (Khám bệnh &amp; Spa Grooming)
+        </h3>
+        <a
+          th:href="@{/services}"
+          class="btn btn-outline-success btn-sm rounded-pill px-3"
+        >
+          <i aria-hidden="true" class="bi bi-arrow-left me-1"></i>Xem bảng dịch
+          vụ
+        </a>
+      </div>
+
+      <div
+        th:if="${!user.phoneVerified}"
+        class="alert alert-warning rounded-3 d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"
+      >
+        <div class="small">
+          <i
+            aria-hidden="true"
+            class="bi bi-exclamation-triangle-fill me-2"
+          ></i>
+          <strong>Lưu ý:</strong> Bạn cần xác nhận số điện thoại tại quầy trước
+          khi đặt lịch hẹn.
+        </div>
+        <a
+          th:href="@{/account/verify-phone}"
+          class="btn btn-warning btn-sm fw-semibold rounded-pill px-3"
+          >Xác nhận liên hệ</a
+        >
+      </div>
+
+      <form
+        th:action="@{/customer/booking}"
+        th:object="${bookingRequest}"
+        method="post"
+        id="bookingSubmitForm"
+        novalidate
+      >
+        <input type="hidden" id="hiddenServiceId" th:field="*{serviceId}" />
+        <input type="hidden" id="hiddenDoctorId" th:field="*{doctorId}" />
+        <input type="hidden" id="hiddenBookingDate" th:field="*{bookingDate}" />
+        <input type="hidden" id="hiddenPetId" th:field="*{petId}" />
+        <input
+          type="hidden"
+          id="hiddenExtraPetNames"
+          name="extraPetNames"
+          value=""
+        />
+        <input type="hidden" id="hiddenStartTime" th:field="*{startTime}" />
+        <input
+          type="hidden"
+          id="selectedBranchCode"
+          name="branchCode"
+          th:value="${defaultBranch.code}"
+        />
+        <input
+          type="hidden"
+          id="selectedPaymentMethod"
+          name="paymentMethod"
+          th:value="${defaultPaymentMethod.code}"
+        />
+
+        <div
+          th:if="${#fields.hasAnyErrors()}"
+          class="alert alert-danger rounded-3 py-2 px-3 small mb-3"
+        >
+          <div class="fw-bold mb-1">
+            <i
+              aria-hidden="true"
+              class="bi bi-exclamation-octagon-fill me-1"
+            ></i
+            >Vui lòng kiểm tra lại thông tin đặt lịch:
+          </div>
+          <ul class="mb-0 ps-3">
+            <li th:each="err : ${#fields.allErrors()}" th:text="${err}">
+              Lỗi nhập liệu
+            </li>
+          </ul>
+        </div>
+        <div
+          id="clientValidationAlert"
+          class="alert alert-danger rounded-3 py-2 px-3 small mb-3 d-none"
+        ></div>
+
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <div class="booking-part-heading">
+              <i aria-hidden="true" class="bi bi-calendar2-week-fill"></i>
+              <span>Nội dung chi tiết đặt hẹn</span>
+            </div>
+
+            <div
+              class="booking-branch-bar"
+              th:if="${#lists.size(branches) == 1}"
+            >
+              <span
+                class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2.5 py-1 flex-shrink-0"
+              >
+                <i aria-hidden="true" class="bi bi-geo-alt-fill me-1"></i>Thông
+                tin cơ sở
+              </span>
+              <span
+                class="fw-bold text-dark"
+                id="branchNameReadonly"
+                th:text="${defaultBranch.name}"
+                >Cún Cưng</span
+              >
+              <span class="text-muted d-none d-sm-inline">·</span>
+              <span
+                class="text-secondary small"
+                id="branchAddressReadonly"
+                th:text="${defaultBranch.address}"
+                >475A Điện Biên Phủ</span
+              >
+            </div>
+
+            <div
+              class="booking-branch-bar"
+              th:if="${#lists.size(branches) > 1}"
+            >
+              <span
+                class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2.5 py-1 flex-shrink-0"
+              >
+                <i aria-hidden="true" class="bi bi-geo-alt-fill me-1"></i>Cơ sở
+              </span>
+              <select
+                aria-label="Cơ sở chăm sóc"
+                id="branchSelect"
+                class="form-select form-select-sm w-auto"
+              >
+                <option
+                  th:each="br : ${branches}"
+                  th:value="${br.code}"
+                  th:attr="data-name=${br.name},data-address=${br.address}"
+                  th:text="${br.name}"
+                >
+                  Cơ sở
+                </option>
+              </select>
+              <span
+                class="text-secondary small"
+                id="branchAddressDynamic"
+                th:text="${defaultBranch.address}"
+                >Địa chỉ</span
+              >
+            </div>
+
+            <div class="booking-section-card">
+              <div class="booking-section-header">
+                <h5 class="booking-section-title">
+                  <span class="booking-section-icon"
+                    ><i aria-hidden="true" class="bi bi-grid-fill"></i
+                  ></span>
+                  Loại hình đặt lịch
+                </h5>
+              </div>
+
+              <div
+                class="booking-type-tabs"
+                role="tablist"
+                aria-label="Loại hình đặt lịch"
+              >
+                <button
+                  type="button"
+                  id="tabBtnService"
+                  role="tab"
+                  class="booking-type-tab"
+                  th:classappend="${activeTab == 'SERVICE'} ? ' active' : ''"
+                  th:attr="aria-selected=${activeTab == 'SERVICE'}"
+                  data-tab="SERVICE"
+                >
+                  <span class="booking-tab-icon"
+                    ><i aria-hidden="true" class="bi bi-scissors"></i
+                  ></span>
+                  <div>
+                    <div class="fw-bold">Dịch vụ</div>
+                    <div
+                      class="small text-secondary"
+                      style="font-size: 0.78rem"
+                    >
+                      Tắm sấy, cắt tỉa &amp; Spa
+                    </div>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  id="tabBtnMedical"
+                  role="tab"
+                  class="booking-type-tab"
+                  th:classappend="${activeTab == 'MEDICAL'} ? ' active' : ''"
+                  th:attr="aria-selected=${activeTab == 'MEDICAL'}"
+                  data-tab="MEDICAL"
+                >
+                  <span class="booking-tab-icon"
+                    ><i aria-hidden="true" class="bi bi-heart-pulse-fill"></i
+                  ></span>
+                  <div>
+                    <div class="fw-bold">Khám bệnh</div>
+                    <div
+                      class="small text-secondary"
+                      style="font-size: 0.78rem"
+                    >
+                      Bác sĩ thú y chuyên khoa
+                    </div>
+                  </div>
+                </button>
+              </div>
+
+              <div
+                id="tabPanelService"
+                th:classappend="${activeTab != 'SERVICE'} ? 'd-none' : ''"
+              >
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label
+                      for="groomingServiceSelect"
+                      class="form-label small fw-semibold"
+                    >
+                      Tên dịch vụ <span class="text-danger">*</span>
+                    </label>
+                    <select
+                      aria-label="Dịch vụ Spa"
+                      id="groomingServiceSelect"
+                      class="form-select"
+                    >
+                      <option value="">-- Chọn dịch vụ --</option>
+                      <option
+                        th:each="svc : ${groomingServices}"
+                        th:value="${svc.id}"
+                        th:selected="${selectedService != null and selectedService.id == svc.id}"
+                        th:attr="data-code=${svc.code},
+                                                     data-name=${svc.name},
+                                                     data-price=${svc.price},
+                                                     data-duration=${svc.durationMinutes},
+                                                     data-image=${svc.imageUrl != null ? svc.imageUrl : ''},
+                                                     data-resource-id=${svc.resource != null ? svc.resource.id : ''},
+                                                     data-resource-code=${svc.resource != null ? svc.resource.code : ''},
+                                                     data-resource-name=${svc.resource != null ? svc.resource.name : 'Khu Spa'},
+                                                     data-resource-capacity=${svc.resource != null ? svc.resource.capacity : 0}"
+                        th:text="${svc.name}"
+                      >
+                        Tắm sấy khử mùi
+                      </option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label
+                      for="groomingAreaSelect"
+                      class="form-label small fw-semibold"
+                    >
+                      Khu vực phục vụ
+                    </label>
+                    <select
+                      aria-label="Khu chăm sóc"
+                      id="groomingAreaSelect"
+                      class="form-select"
+                      disabled
+                    >
+                      <option value="">-- Chọn dịch vụ trước --</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div
+                  id="servicePreviewCard"
+                  class="booking-service-preview mt-3 d-none"
+                >
+                  <div class="d-flex align-items-center gap-3">
+                    <img
+                      id="servicePreviewImg"
+                      class="booking-service-thumb"
+                      src="/images/services/grm-bath.jpg"
+                      alt="Dịch vụ Spa"
+                      onerror="
+                        this.onerror = null;
+                        this.src = '/images/services/cat-spa-grooming.jpg';
+                      "
+                    />
+                    <div>
+                      <div
+                        class="fw-bold text-dark"
+                        id="servicePreviewName"
+                      ></div>
+                      <div class="small text-secondary">
+                        <i aria-hidden="true" class="bi bi-clock me-1"></i>Thời
+                        lượng:
+                        <strong id="servicePreviewDuration"></strong>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="text-sm-end">
+                    <div class="small text-secondary">Giá dịch vụ</div>
+                    <div
+                      class="fw-bold fs-5"
+                      style="color: #ff895c"
+                      id="servicePreviewPrice"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                id="tabPanelMedical"
+                th:classappend="${activeTab != 'MEDICAL'} ? 'd-none' : ''"
+              >
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label
+                      for="specialtySelect"
+                      class="form-label small fw-semibold"
+                    >
+                      Chuyên khoa <span class="text-danger">*</span>
+                    </label>
+                    <select
+                      aria-label="Chuyên khoa"
+                      id="specialtySelect"
+                      class="form-select"
+                    >
+                      <option value="">-- Chọn chuyên khoa --</option>
+                      <option
+                        th:each="sp : ${specialties}"
+                        th:value="${sp}"
+                        th:selected="${selectedSpecialty == sp}"
+                        th:text="${sp}"
+                      >
+                        Nội khoa &amp; Tiêm phòng chó mèo
+                      </option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label
+                      for="doctorSelect"
+                      class="form-label small fw-semibold"
+                    >
+                      Bác sĩ khám <span class="text-danger">*</span>
+                    </label>
+                    <select
+                      aria-label="Bác sĩ"
+                      id="doctorSelect"
+                      class="form-select"
+                    >
+                      <option value="">-- Chọn bác sĩ --</option>
+                      <option
+                        th:each="doc : ${doctors}"
+                        th:value="${doc.id}"
+                        th:selected="${selectedDoctor != null and selectedDoctor.id == doc.id}"
+                        th:attr="data-name=${doc.user.fullName},data-specialty=${doc.specialization}"
+                        th:text="${doc.user.fullName}"
+                      >
+                        BS. Nguyễn Quang Minh
+                      </option>
+                    </select>
+                  </div>
+
+                  <div class="col-12">
+                    <label
+                      for="vetServiceSelect"
+                      class="form-label small fw-semibold"
+                    >
+                      Dịch vụ khám bệnh <span class="text-danger">*</span>
+                    </label>
+                    <select
+                      aria-label="Dịch vụ khám"
+                      id="vetServiceSelect"
+                      class="form-select"
+                    >
+                      <option value="">-- Chọn dịch vụ khám --</option>
+                      <option
+                        th:each="svc : ${vetServices}"
+                        th:value="${svc.id}"
+                        th:selected="${selectedService != null and selectedService.id == svc.id}"
+                        th:attr="data-code=${svc.code},
+                                                     data-name=${svc.name},
+                                                     data-price=${svc.price},
+                                                     data-duration=${svc.durationMinutes},
+                                                     data-image=${svc.imageUrl != null ? svc.imageUrl : ''}"
+                        th:text="${svc.name + ' (' + svc.durationMinutes + 'p – ' + #numbers.formatDecimal(svc.price, 0, 'POINT', 0, 'COMMA') + 'đ)'}"
+                      >
+                        Khám tổng quát
+                      </option>
+                    </select>
+                  </div>
+                </div>
+
+                <div
+                  id="medicalPreviewCard"
+                  class="booking-service-preview mt-3 d-none"
+                >
+                  <div class="d-flex align-items-center gap-3">
+                    <img
+                      id="medicalPreviewImg"
+                      class="booking-service-thumb"
+                      src="/images/services/vet-general.jpg"
+                      alt="Dịch vụ khám bệnh"
+                      onerror="
+                        this.onerror = null;
+                        this.src = '/images/services/cat-vet-exam.jpg';
+                      "
+                    />
+                    <div>
+                      <div
+                        class="fw-bold text-dark"
+                        id="medicalPreviewName"
+                      ></div>
+                      <div class="small text-secondary">
+                        <i aria-hidden="true" class="bi bi-clock me-1"></i>Thời
+                        lượng:
+                        <strong id="medicalPreviewDuration"></strong>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="text-sm-end">
+                    <div class="small text-secondary">Chi phí khám</div>
+                    <div
+                      class="fw-bold fs-5"
+                      style="color: #ff895c"
+                      id="medicalPreviewPrice"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3 border-top">
+                <div class="row g-3 align-items-end mb-3">
+                  <div class="col-sm-6">
+                    <label
+                      for="bookingDateInput"
+                      class="form-label small fw-semibold"
+                    >
+                      Ngày hẹn <span class="text-danger">*</span>
+                    </label>
+                    <input
+                      aria-label="Ngày hẹn"
+                      type="date"
+                      id="bookingDateInput"
+                      class="form-control js-booking-date-input"
+                      th:value="${bookingRequest.bookingDate}"
+                      th:attr="min=${minBookingDate},max=${maxBookingDate}"
+                    />
+                  </div>
+                  <div class="col-sm-6">
+                    <div
+                      class="d-flex flex-wrap align-items-center justify-content-sm-end gap-2"
+                    >
+                      <span
+                        id="slotLoadingSpinner"
+                        class="spinner-border spinner-border-sm text-success d-none"
+                        role="status"
+                        aria-label="Đang tải khung giờ"
+                      ></span>
+                      <span
+                        id="availableSlotBadge"
+                        class="badge rounded-pill px-3 py-1.5"
+                        th:classappend="${availableSlotCount != null and availableSlotCount > 0 ? 'badge-vet' : 'bg-secondary-subtle text-muted'}"
+                      >
+                        Còn
+                        <strong
+                          id="availableSlotCountText"
+                          th:text="${availableSlotCount != null ? availableSlotCount : 0}"
+                          >0</strong
+                        >
+                        khung giờ trống
+                      </span>
+                    </div>
+                    <div
+                      class="d-flex flex-wrap align-items-center justify-content-sm-end gap-1.5 mt-2"
+                    >
+                      <button
+                        type="button"
+                        class="quick-date-pill js-quick-date"
+                        data-offset="0"
+                      >
+                        Hôm nay
+                      </button>
+                      <button
+                        type="button"
+                        class="quick-date-pill js-quick-date"
+                        data-offset="1"
+                      >
+                        Ngày mai
+                      </button>
+                      <button
+                        type="button"
+                        class="quick-date-pill js-quick-date"
+                        data-offset="next"
+                      >
+                        +1 ngày kế tiếp
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  id="promptSelectDateBox"
+                  class="p-3 rounded-3 border text-center small text-secondary"
+                  style="
+                    background-color: #fbfdfb;
+                    border-style: dashed !important;
+                    border-color: #cfe0d5 !important;
+                  "
+                  th:classappend="${!#lists.isEmpty(slots)} ? 'd-none' : ''"
+                >
+                  <i
+                    aria-hidden="true"
+                    class="bi bi-calendar-event text-success me-1"
+                  ></i>
+                  <span id="promptSelectDateText"
+                    >Vui lòng chọn dịch vụ và ngày hẹn để hiển thị các khung giờ
+                    trống.</span
+                  >
+                </div>
+
+                <div
+                  id="slotLegendBar"
+                  class="d-flex flex-wrap align-items-center justify-content-between gap-2 small text-secondary mb-2.5"
+                  th:classappend="${#lists.isEmpty(slots)} ? 'd-none' : ''"
+                >
+                  <div class="d-flex flex-wrap align-items-center gap-3">
+                    <span
+                      ><span
+                        class="d-inline-block rounded-1 me-1"
+                        style="
+                          width: 12px;
+                          height: 12px;
+                          background: #f6f8f7;
+                          border: 1.5px solid #cde0d4;
+                          vertical-align: middle;
+                        "
+                      ></span
+                      >Còn trống</span
+                    >
+                    <span
+                      ><span
+                        class="d-inline-block rounded-1 me-1"
+                        style="
+                          width: 12px;
+                          height: 12px;
+                          background: #247d52;
+                          vertical-align: middle;
+                        "
+                      ></span
+                      >Đang chọn</span
+                    >
+                    <span
+                      ><span
+                        class="d-inline-block rounded-1 me-1"
+                        style="
+                          width: 12px;
+                          height: 12px;
+                          background: #fdeeee;
+                          border: 1px solid #f5c6cb;
+                          vertical-align: middle;
+                        "
+                      ></span
+                      >Đã đặt</span
+                    >
+                  </div>
+                  <span
+                    id="slotDateWrap"
+                    th:classappend="${bookingRequest.bookingDate == null} ? 'd-none' : ''"
+                  >
+                    Ngày:
+                    <strong
+                      class="text-dark font-monospace"
+                      id="slotDateLabel"
+                      th:text="${bookingRequest.bookingDate != null ? #temporals.format(bookingRequest.bookingDate, 'dd/MM/yyyy') : ''}"
+                    ></strong>
+                  </span>
+                </div>
+
+                <div
+                  id="slotErrorAlert"
+                  class="alert alert-danger small py-2 mb-2 d-none"
+                ></div>
+
+                <div id="slotSkeletonGrid" class="slot-grid d-none">
+                  <div class="slot-skeleton"></div>
+                  <div class="slot-skeleton"></div>
+                  <div class="slot-skeleton"></div>
+                  <div class="slot-skeleton"></div>
+                  <div class="slot-skeleton"></div>
+                  <div class="slot-skeleton"></div>
+                  <div class="slot-skeleton"></div>
+                  <div class="slot-skeleton"></div>
+                  <div class="slot-skeleton"></div>
+                  <div class="slot-skeleton"></div>
+                </div>
+
+                <div
+                  id="emptySlotsAlert"
+                  class="alert alert-secondary small py-2 mb-2 d-none"
+                >
+                  <i aria-hidden="true" class="bi bi-calendar-x me-1"></i>
+                  Không có khung giờ phục vụ trong ngày đã chọn. Vui lòng chọn
+                  ngày hoặc bác sĩ khác.
+                </div>
+
+                <div
+                  id="fullSlotsAlert"
+                  class="alert alert-warning small py-2 mb-2"
+                  th:classappend="${#lists.isEmpty(slots) or (availableSlotCount != null and availableSlotCount > 0)} ? 'd-none' : ''"
+                >
+                  <i
+                    aria-hidden="true"
+                    class="bi bi-exclamation-circle-fill me-1"
+                  ></i>
+                  Tất cả khung giờ trong ngày này đã được đặt kín. Vui lòng chọn
+                  ngày khác.
+                </div>
+
+                <div
+                  class="slot-grid"
+                  id="timeSlotGrid"
+                  th:classappend="${#lists.isEmpty(slots)} ? 'd-none' : ''"
+                >
+                  <th:block th:each="slot : ${slots}">
+                    <button
+                      type="button"
+                      th:if="${slot.available or #strings.contains(slot.reason, 'Đã có lịch') or #strings.contains(slot.reason, 'Đã kín')}"
+                      class="booking-slot-btn js-slot-btn"
+                      th:disabled="${!slot.available}"
+                      th:title="${slot.reason}"
+                      th:attr="data-time=${#temporals.format(slot.startTime, 'HH:mm')},
+                                                 data-range=${#temporals.format(slot.startTime, 'HH:mm') + ' – ' + #temporals.format(slot.endTime, 'HH:mm')}"
+                      th:classappend="${(slot.available ? 'slot-available' : 'slot-booked')
+                                            + (bookingRequest.startTime != null and #temporals.format(bookingRequest.startTime, 'HH:mm') == #temporals.format(slot.startTime, 'HH:mm') ? ' slot-selected' : '')}"
+                      th:text="${#temporals.format(slot.startTime, 'HH:mm')}"
+                    >
+                      10:00
+                    </button>
+                  </th:block>
+                </div>
+                <div
+                  class="text-danger small mt-2"
+                  th:if="${#fields.hasErrors('startTime')}"
+                  th:errors="*{startTime}"
+                ></div>
+              </div>
+            </div>
+
+            <div class="booking-section-card">
+              <div class="booking-section-header">
+                <h5 class="booking-section-title">
+                  <span class="booking-section-icon"
+                    ><i aria-hidden="true" class="bi bi-person-heart"></i
+                  ></span>
+                  Thông tin khách hàng
+                </h5>
+                <span
+                  th:if="${user.phoneVerified}"
+                  class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2.5 py-1"
+                >
+                  <i aria-hidden="true" class="bi bi-patch-check-fill me-1"></i
+                  >Đã xác thực SĐT
+                </span>
+              </div>
+
+              <div class="row g-2.5 mb-3">
+                <div class="col-md-4">
+                  <label
+                    class="form-label small fw-semibold text-secondary mb-1"
+                    >Chủ nuôi đặt lịch</label
+                  >
+                  <input
+                    aria-label="Họ và tên chủ nuôi"
+                    type="text"
+                    class="form-control form-control-sm booking-readonly-box fw-semibold"
+                    th:value="${user.fullName ?: user.email}"
+                    readonly
+                  />
+                </div>
+                <div class="col-md-4">
+                  <label
+                    class="form-label small fw-semibold text-secondary mb-1"
+                    >Số điện thoại</label
+                  >
+                  <input
+                    aria-label="Số điện thoại liên hệ"
+                    type="text"
+                    class="form-control form-control-sm booking-readonly-box font-monospace"
+                    th:value="${user.phone}"
+                    readonly
+                  />
+                </div>
+                <div class="col-md-4">
+                  <label
+                    class="form-label small fw-semibold text-secondary mb-1"
+                    >Email</label
+                  >
+                  <input
+                    aria-label="Email liên hệ"
+                    type="email"
+                    class="form-control form-control-sm booking-readonly-box"
+                    th:value="${user.email}"
+                    readonly
+                  />
+                </div>
+              </div>
+
+              <div
+                class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2.5 pt-3 border-top"
+              >
+                <h6 class="fw-bold mb-0 small" style="color: #263b35">
+                  Chọn thú cưng của bạn <span class="text-danger">*</span>
+                  <span class="fw-normal text-secondary ms-1"
+                    >(Có thể chọn nhiều bé)</span
+                  >
+                </h6>
+                <a
+                  th:href="@{/customer/pets(returnToBooking=true)}"
+                  class="btn btn-outline-success btn-sm rounded-pill px-2.5 py-0.5 small"
+                >
+                  <i aria-hidden="true" class="bi bi-plus-lg me-1"></i>Thêm thú
+                  cưng mới
+                </a>
+              </div>
+
+              <div
+                th:if="${#lists.isEmpty(pets)}"
+                class="text-center py-3 px-3 rounded-3 border bg-light"
+              >
+                <div class="fs-3 text-secondary mb-1">
+                  <i aria-hidden="true" class="bi bi-hearts"></i>
+                </div>
+                <div class="fw-bold small mb-1">Bạn chưa có thú cưng nào</div>
+                <p class="small text-secondary mb-2">
+                  Hãy thêm hồ sơ thú cưng để tiếp tục đặt lịch.
+                </p>
+                <a
+                  th:href="@{/customer/pets(returnToBooking=true)}"
+                  class="btn btn-cuncung btn-sm rounded-pill px-3"
+                >
+                  <i aria-hidden="true" class="bi bi-plus-circle me-1"></i>Thêm
+                  thú cưng ngay
+                </a>
+              </div>
+
+              <div
+                th:if="${!#lists.isEmpty(pets)}"
+                class="row g-2"
+                id="petCardList"
+              >
+                <div class="col-sm-6" th:each="p : ${pets}">
+                  <div
+                    class="booking-pet-card js-pet-card d-flex align-items-center gap-2.5"
+                    role="button"
+                    tabindex="0"
+                    th:attr="data-pet-id=${p.id},
+                                          data-pet-name=${p.name + ' (' + p.species.displayName + (p.breed != null ? ' – ' + p.breed : '') + ')'}"
+                    th:classappend="*{petId != null and petId == __${p.id}__} ? ' active' : ''"
+                  >
+                    <img
+                      th:src="@{${p.imageUrl != null and !#strings.isEmpty(#strings.trim(p.imageUrl))
+                                        ? p.imageUrl
+                                        : (p.species.name() == 'CAT' ? '/images/pets/default-cat.svg' : '/images/pets/default-dog.svg')}}"
+                      th:alt="${p.name}"
+                      style="
+                        width: 42px;
+                        height: 42px;
+                        border-radius: 50%;
+                        object-fit: cover;
+                        border: 1.5px solid #cde5d6;
+                        flex-shrink: 0;
+                      "
+                    />
+                    <div class="small lh-sm pe-4">
+                      <div class="fw-bold text-dark" th:text="${p.name}">
+                        Milo
+                      </div>
+                      <div class="text-secondary" style="font-size: 0.78rem">
+                        <span th:text="${p.species.displayName}">Chó</span>
+                        <span
+                          th:if="${p.breed != null}"
+                          th:text="' · ' + ${p.breed}"
+                        ></span>
+                      </div>
+                      <div class="text-muted" style="font-size: 0.72rem">
+                        <span
+                          th:if="${p.birthDate != null}"
+                          th:text="'Sinh: ' + ${#temporals.format(p.birthDate, 'dd/MM/yyyy')}"
+                        ></span>
+                        <span
+                          th:if="${p.birthDate != null and p.weightKg != null}"
+                        >
+                          ·
+                        </span>
+                        <span
+                          th:if="${p.weightKg != null}"
+                          class="text-success fw-semibold"
+                          th:text="${p.weightKg} + ' kg'"
+                        ></span>
+                      </div>
+                    </div>
+                    <i
+                      aria-hidden="true"
+                      class="bi bi-check-circle-fill booking-pet-check"
+                    ></i>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="text-danger small mt-2"
+                th:if="${#fields.hasErrors('petId')}"
+                th:errors="*{petId}"
+              ></div>
+            </div>
+
+            <div class="booking-section-card mb-0">
+              <div class="mb-3">
+                <label class="form-label small fw-bold text-dark mb-2">
+                  <i
+                    aria-hidden="true"
+                    class="bi bi-wallet2 text-success me-1"
+                  ></i
+                  >Phương thức thanh toán
+                </label>
+                <div class="d-flex flex-column gap-2" id="paymentMethodList">
+                  <div
+                    th:each="pm, iter : ${paymentMethods}"
+                    class="booking-payment-compact"
+                    th:attr="data-payment-code=${pm.code},data-payment-name=${pm.name}"
+                  >
+                    <div class="d-flex align-items-center gap-2.5">
+                      <span class="booking-payment-compact-icon">
+                        <i
+                          aria-hidden="true"
+                          class="bi"
+                          th:classappend="${pm.icon}"
+                        ></i>
+                      </span>
+                      <div class="lh-sm">
+                        <div
+                          class="fw-bold text-dark small"
+                          th:text="${pm.name}"
+                        >
+                          Tiền mặt
+                        </div>
+                        <div
+                          class="text-secondary"
+                          style="font-size: 0.78rem"
+                          th:text="${pm.description}"
+                        >
+                          Thanh toán trực tiếp tại cơ sở khi sử dụng dịch vụ.
+                        </div>
+                      </div>
+                    </div>
+                    <span
+                      class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2.5 py-1 flex-shrink-0"
+                    >
+                      <i
+                        aria-hidden="true"
+                        class="bi bi-check-circle-fill me-1"
+                      ></i
+                      >Mặc định
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-3 border-top">
+                <div
+                  class="d-flex justify-content-between align-items-center mb-1.5"
+                >
+                  <label
+                    for="customerNoteInput"
+                    class="form-label small fw-bold text-dark mb-0"
+                  >
+                    <i
+                      aria-hidden="true"
+                      class="bi bi-chat-left-text-fill text-success me-1"
+                    ></i
+                    >Ghi chú thêm
+                  </label>
+                  <span class="small text-secondary"
+                    >Tùy chọn · <span id="noteCharCount">0</span>/500</span
+                  >
+                </div>
+                <textarea
+                  aria-label="Ghi chú lịch hẹn"
+                  class="form-control"
+                  rows="2"
+                  maxlength="500"
+                  th:field="*{customerNote}"
+                  id="customerNoteInput"
+                  placeholder="Nhập triệu chứng ban đầu hoặc yêu cầu chăm sóc đặc biệt cho thú cưng..."
+                ></textarea>
+                <div
+                  class="text-danger small mt-1"
+                  th:if="${#fields.hasErrors('customerNote')}"
+                  th:errors="*{customerNote}"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="booking-summary-sticky">
+              <div class="booking-part-heading">
+                <i aria-hidden="true" class="bi bi-clipboard2-check-fill"></i>
+                <span>Tổng quan đặt lịch</span>
+              </div>
+
+              <div class="booking-summary-panel" id="bookingSummaryPanel">
+                <div
+                  class="d-flex justify-content-between align-items-center gap-2 pb-2.5 mb-3 border-bottom"
+                >
+                  <h5 class="fw-bold mb-0 fs-6" style="color: #145638">
+                    <i
+                      aria-hidden="true"
+                      class="bi bi-clipboard2-check-fill me-1"
+                    ></i
+                    >Tổng quan đặt lịch
+                  </h5>
+                  <span
+                    class="fw-bold fs-4"
+                    style="color: #ff895c"
+                    id="summaryTotalPrice"
+                    th:text="${selectedService != null ? #numbers.formatDecimal(selectedService.price, 0, 'POINT', 0, 'COMMA') + 'đ' : '0đ'}"
+                  >
+                    0đ
+                  </span>
+                </div>
+
+                <div class="d-flex flex-column gap-2 small mb-3">
+                  <div class="d-flex justify-content-between gap-2">
+                    <span class="text-secondary text-nowrap">Cơ sở</span>
+                    <span
+                      class="fw-semibold text-end"
+                      id="summaryBranchDisplay"
+                      th:text="${defaultBranch.name}"
+                      >Cún Cưng</span
+                    >
+                  </div>
+                  <div class="d-flex justify-content-between gap-2">
+                    <span class="text-secondary text-nowrap">Loại hình</span>
+                    <span
+                      class="fw-semibold text-end"
+                      id="summaryTypeDisplay"
+                      th:text="${activeTab == 'MEDICAL' ? 'Khám bệnh' : 'Dịch vụ'}"
+                      >Dịch vụ</span
+                    >
+                  </div>
+                  <div class="d-flex justify-content-between gap-2">
+                    <span
+                      class="text-secondary text-nowrap"
+                      id="summaryServiceOrSpecLabel"
+                      th:text="${activeTab == 'MEDICAL' ? 'Dịch vụ khám' : 'Dịch vụ'}"
+                      >Dịch vụ</span
+                    >
+                    <span
+                      class="fw-semibold text-success text-end"
+                      id="summaryServiceDisplay"
+                      th:text="${selectedService != null ? selectedService.name : 'Chưa chọn'}"
+                      >Chưa chọn</span
+                    >
+                  </div>
+                  <div
+                    class="d-flex justify-content-between gap-2"
+                    id="summarySpecialtyRow"
+                    th:classappend="${activeTab != 'MEDICAL'} ? 'd-none' : ''"
+                  >
+                    <span class="text-secondary text-nowrap">Chuyên khoa</span>
+                    <span
+                      class="fw-semibold text-end"
+                      id="summarySpecialtyDisplay"
+                      th:text="${selectedSpecialty != null and !#strings.isEmpty(selectedSpecialty) ? selectedSpecialty : 'Chưa chọn'}"
+                      >Chưa chọn</span
+                    >
+                  </div>
+                  <div class="d-flex justify-content-between gap-2">
+                    <span
+                      class="text-secondary text-nowrap"
+                      id="summaryProviderLabel"
+                      th:text="${activeTab == 'MEDICAL' ? 'Bác sĩ khám' : 'Khu vực phục vụ'}"
+                      >Khu vực phục vụ</span
+                    >
+                    <span
+                      class="fw-semibold text-end"
+                      id="summaryProviderDisplay"
+                      th:text="${activeTab == 'MEDICAL'
+                                    ? (selectedDoctor != null ? selectedDoctor.user.fullName : 'Chưa chọn')
+                                    : (selectedService != null and selectedService.resource != null ? selectedService.resource.name : 'Chưa chọn')}"
+                    >
+                      Chưa chọn
+                    </span>
+                  </div>
+                  <div class="d-flex justify-content-between gap-2">
+                    <span class="text-secondary text-nowrap">Ngày hẹn</span>
+                    <span
+                      class="fw-semibold font-monospace text-end"
+                      id="summaryDateDisplay"
+                      th:text="${bookingRequest.bookingDate != null ? #temporals.format(bookingRequest.bookingDate, 'dd/MM/yyyy') : 'Chưa chọn'}"
+                      >Chưa chọn</span
+                    >
+                  </div>
+                  <div class="d-flex justify-content-between gap-2">
+                    <span class="text-secondary text-nowrap">Khung giờ</span>
+                    <span
+                      class="fw-bold font-monospace text-primary text-end"
+                      id="summaryTimeDisplay"
+                      th:text="${bookingRequest.startTime != null ? #temporals.format(bookingRequest.startTime, 'HH:mm') : 'Chưa chọn'}"
+                      >Chưa chọn</span
+                    >
+                  </div>
+                  <div class="d-flex justify-content-between gap-2">
+                    <span class="text-secondary text-nowrap">Thú cưng</span>
+                    <span
+                      class="fw-semibold text-end"
+                      id="summaryPetDisplay"
+                      th:text="${selectedPet != null ? selectedPet.name + ' (' + selectedPet.species.displayName + ')' : 'Chưa chọn'}"
+                      >Chưa chọn</span
+                    >
+                  </div>
+                  <div class="d-flex justify-content-between gap-2">
+                    <span class="text-secondary text-nowrap">Chủ nuôi</span>
+                    <span
+                      class="fw-semibold text-end"
+                      th:text="${user.fullName ?: user.email}"
+                      >Chủ nuôi</span
+                    >
+                  </div>
+                  <div class="d-flex justify-content-between gap-2">
+                    <span class="text-secondary text-nowrap">Thanh toán</span>
+                    <span
+                      class="fw-semibold text-end"
+                      id="summaryPaymentDisplay"
+                      th:text="${defaultPaymentMethod.name}"
+                      >Tiền mặt</span
+                    >
+                  </div>
+                </div>
+
+                <div class="pt-3 border-top">
+                  <button
+                    type="submit"
+                    id="confirmBookingBtn"
+                    class="btn btn-cuncung rounded-pill px-4 py-2.5 shadow-sm w-100"
+                  >
+                    <span
+                      id="confirmBtnSpinner"
+                      class="spinner-border spinner-border-sm me-2 d-none"
+                      role="status"
+                      aria-hidden="true"
+                    ></span>
+                    <i
+                      aria-hidden="true"
+                      id="confirmBtnIcon"
+                      class="bi bi-calendar2-check-fill me-1"
+                    ></i>
+                    <span id="confirmBtnText">XÁC NHẬN ĐẶT LỊCH</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <script src="/js/booking-customer.js" defer></script>
+    </section>
+  </body>
+</html>
