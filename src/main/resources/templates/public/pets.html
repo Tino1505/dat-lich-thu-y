@@ -6,15 +6,12 @@
 >
   <body>
     <a class="skip-link" href="#main-content">Đến nội dung chính</a>
-    <section class="pet-catalog">
+    <section>
       <div
         class="d-flex flex-wrap justify-content-between align-items-center mb-4"
       >
         <div>
-          <h2 class="fw-bold mb-1">
-            <span class="d-sm-none">Thú cưng tìm chủ</span>
-            <span class="d-none d-sm-inline">🐾 Thú cưng thuần chủng đang tìm chủ</span>
-          </h2>
+          <h2 class="fw-bold mb-1">🐾 Thú cưng thuần chủng đang tìm chủ</h2>
           <p class="text-muted small mb-0">
             Các bé chó mèo cảnh khỏe mạnh, đã tiêm phòng &amp; tẩy giun – Hỗ trợ
             Giao tận nơi hoặc Hẹn giờ đến shop đón bé
@@ -29,12 +26,11 @@
       >
         <div class="row g-2 align-items-end">
           <div class="col-md-3">
-            <label for="pet-categoryId" class="form-label small fw-semibold mb-1"
+            <label class="form-label small fw-semibold mb-1"
               >Danh mục thú cưng</label
             >
             <select
               aria-label="Danh mục"
-              id="pet-categoryId"
               name="categoryId"
               class="form-select form-select-sm"
             >
@@ -50,13 +46,12 @@
             </select>
           </div>
           <div class="col-md-4">
-            <label for="pet-keyword" class="form-label small fw-semibold mb-1"
+            <label class="form-label small fw-semibold mb-1"
               >Từ khóa tên / giống</label
             >
             <input
               aria-label="Tìm kiếm"
               type="text"
-              id="pet-keyword"
               name="keyword"
               class="form-control form-control-sm"
               th:value="${keyword}"
@@ -64,13 +59,12 @@
             />
           </div>
           <div class="col-md-2">
-            <label for="pet-minPrice" class="form-label small fw-semibold mb-1"
+            <label class="form-label small fw-semibold mb-1"
               >Giá từ (VNĐ)</label
             >
             <input
               aria-label="Giá tối thiểu"
               type="number"
-              id="pet-minPrice"
               name="minPrice"
               class="form-control form-control-sm"
               th:value="${minPrice}"
@@ -79,11 +73,10 @@
           </div>
           <div class="col-md-3 d-flex gap-2">
             <div class="flex-grow-1">
-              <label for="pet-maxPrice" class="form-label small fw-semibold mb-1">Đến (VNĐ)</label>
+              <label class="form-label small fw-semibold mb-1">Đến (VNĐ)</label>
               <input
                 aria-label="Giá tối đa"
                 type="number"
-                id="pet-maxPrice"
                 name="maxPrice"
                 class="form-control form-control-sm"
                 th:value="${maxPrice}"
