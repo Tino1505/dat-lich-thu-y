@@ -1,0 +1,71 @@
+<!doctype html>
+<html
+  lang="vi"
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{layout/public :: layout('Đăng nhập', ~{::section})}"
+>
+  <body>
+    <section class="auth-panel">
+      <div class="page-heading">
+        <span class="eyebrow">CHÀO BẠN TRỞ LẠI</span>
+        <h1>Đăng nhập</h1>
+        <p>Đăng nhập để theo dõi lịch hẹn và sức khỏe của bé.</p>
+      </div>
+      <div class="card p-4">
+        <div class="alert alert-danger" th:if="${param.error}">
+          Email hoặc mật khẩu chưa đúng.
+        </div>
+        <div class="alert alert-success" th:if="${param.logout}">
+          Bạn đã đăng xuất.
+        </div>
+        <div class="alert alert-success" th:if="${param.passwordChanged}">
+          Đã đổi mật khẩu. Đăng nhập lại để tiếp tục.
+        </div>
+        <form th:action="@{/login}" method="post">
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label
+            ><input
+              aria-label="Email"
+              id="email"
+              name="email"
+              type="email"
+              class="form-control"
+              autocomplete="username"
+              required
+              placeholder="ban@example.com"
+            />
+          </div>
+          <div class="mb-4">
+            <label for="password" class="form-label">Mật khẩu</label>
+            <div class="input-group">
+              <input
+                aria-label="Mật khẩu"
+                id="password"
+                name="password"
+                type="password"
+                class="form-control"
+                autocomplete="current-password"
+                required
+                minlength="6"
+              /><button
+                type="button"
+                class="btn btn-outline-secondary"
+                data-toggle-password="password"
+                aria-label="Hiện mật khẩu"
+                aria-pressed="false"
+              >
+                <i aria-hidden="true" class="bi bi-eye"></i>
+              </button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-cuncung w-100">
+            Đăng nhập <i aria-hidden="true" class="bi bi-arrow-right ms-2"></i>
+          </button>
+        </form>
+        <p class="small text-muted text-center mt-4 mb-0">
+          Tài khoản mới: <a href="/register" class="fw-semibold">Đăng ký</a>
+        </p>
+      </div>
+    </section>
+  </body>
+</html>
