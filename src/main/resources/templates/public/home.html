@@ -1,0 +1,240 @@
+<!doctype html>
+<html
+  lang="vi"
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{layout/public :: layout('Chăm sóc thú cưng, an tâm mỗi ngày', ~{::section})}"
+>
+  <body>
+    <section class="home-experience">
+      <div class="care-hero">
+        <div class="hero-copy" data-reveal>
+          <div class="eyebrow">
+            <span class="tiny-paw"
+              ><i aria-hidden="true" class="bi bi-heart-fill"></i
+            ></span>
+            PHÒNG KHÁM &amp; SPA THÚ CƯNG
+          </div>
+          <h1>
+            Bé khỏe vui.<br />Bạn <span class="hero-italic">an tâm.</span
+            ><span class="hero-spark">✳</span>
+          </h1>
+          <p>
+            Chăm sóc sức khỏe, làm đẹp và lưu giữ từng cột mốc của bé. Cún Cưng
+            ở đây, cùng bạn trên cả hành trình.
+          </p>
+          <div class="hero-actions">
+            <a href="/booking" class="btn btn-cuncung btn-lg"
+              >Đặt lịch cho bé
+              <i aria-hidden="true" class="bi bi-arrow-up-right"></i></a
+            ><a href="/services" class="text-link"
+              >Khám phá dịch vụ
+              <i aria-hidden="true" class="bi bi-arrow-right"></i
+            ></a>
+          </div>
+          <div class="hero-assurance">
+            <span class="assurance-icon"
+              ><i aria-hidden="true" class="bi bi-shield-check"></i
+            ></span>
+            <div>
+              <strong>Rõ lịch hẹn. Biết chi phí.</strong
+              ><span>Chọn bác sĩ và giờ phù hợp với bạn.</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual" data-reveal>
+          <div class="hero-photo-wrap">
+            <img
+              class="hero-photo"
+              src="/images/services/hero-pet-care.jpg"
+              alt="Bác sĩ chăm sóc một chú chó và mèo tại phòng khám"
+              fetchpriority="high"
+              width="791"
+              height="791"
+            />
+            <div class="photo-caption">
+              <span class="status-dot"></span> Một nơi chăm sóc. Nhiều điều an
+              tâm.
+            </div>
+          </div>
+          <div class="floating-note note-health">
+            <span class="note-icon"
+              ><i aria-hidden="true" class="bi bi-heart-pulse"></i
+            ></span>
+            <div>
+              <strong>Khỏe từ những điều nhỏ</strong
+              ><small>Quan tâm đúng lúc, chăm sóc đúng cách.</small>
+            </div>
+          </div>
+          <div class="floating-note note-calendar">
+            <span class="calendar-day">08<small>GIỜ MỞ CỬA</small></span>
+            <div>
+              <strong>Hẹn một ngày thật vui</strong
+              ><small>Đặt lịch chỉ trong vài bước.</small>
+            </div>
+            <i aria-hidden="true" class="bi bi-check-circle-fill"></i>
+          </div>
+          <div class="hero-doodle" aria-hidden="true">✧</div>
+        </div>
+      </div>
+      <div class="care-ribbon" aria-label="Cam kết chăm sóc">
+        <span
+          ><i aria-hidden="true" class="bi bi-heart-pulse"></i> Chăm sóc tận
+          tâm</span
+        ><span class="ribbon-star">✳</span
+        ><span
+          ><i aria-hidden="true" class="bi bi-calendar2-check"></i> Lịch hẹn rõ
+          ràng</span
+        ><span class="ribbon-star">✳</span
+        ><span
+          ><i aria-hidden="true" class="bi bi-journal-medical"></i> Sức khỏe
+          được theo dõi</span
+        ><span class="ribbon-star">✳</span
+        ><span
+          ><i aria-hidden="true" class="bi bi-scissors"></i> Sạch thơm, xinh
+          xắn</span
+        >
+      </div>
+      <div class="home-section">
+        <div class="section-heading" data-reveal>
+          <div>
+            <span class="eyebrow">MỖI BÉ MỘT NHU CẦU</span>
+            <h2>Chăm chút từ sức khỏe<br />đến vẻ ngoài.</h2>
+          </div>
+          <a href="/services" class="text-link"
+            >Tất cả dịch vụ
+            <i aria-hidden="true" class="bi bi-arrow-up-right"></i
+          ></a>
+        </div>
+        <div class="service-editorial-grid">
+          <a
+            th:each="service, iter : ${services}"
+            th:if="${iter.index < 4}"
+            th:href="@{/booking(serviceId=${service.id})}"
+            class="editorial-service"
+            data-reveal
+            ><div class="service-image">
+              <img
+                th:src="${service.imageUrl}"
+                th:alt="${service.name}"
+                loading="lazy"
+                width="400"
+                height="300"
+              /><span class="service-time"
+                ><i aria-hidden="true" class="bi bi-clock"></i>
+                <span
+                  th:text="${service.durationMinutes + ' phút'}"
+                ></span></span
+              ><span class="service-arrow"
+                ><i aria-hidden="true" class="bi bi-arrow-up-right"></i
+              ></span>
+            </div>
+            <div class="service-info">
+              <span
+                class="service-kicker"
+                th:text="${service.serviceType.name() == 'VET_EXAM' ? 'SỨC KHỎE' : 'SPA &amp; GROOMING'}"
+              ></span>
+              <h3 th:text="${service.name}"></h3>
+              <div class="service-price">
+                <span>Chi phí</span
+                ><strong
+                  th:text="${#numbers.formatDecimal(service.price,0,'POINT',0,'COMMA') + 'đ'}"
+                ></strong>
+              </div></div
+          ></a>
+        </div>
+      </div>
+      <div class="journey-panel" data-reveal>
+        <div class="journey-intro">
+          <span class="eyebrow">NHẸ NHÀNG TỪ BƯỚC ĐẦU</span>
+          <h2>Một lịch hẹn.<br />Nhiều điều được chăm lo.</h2>
+          <p>Dành thời gian cho bé.<br />Để Cún Cưng sắp xếp phần còn lại.</p>
+          <a class="btn btn-cuncung" href="/booking"
+            >Bắt đầu đặt lịch
+            <i aria-hidden="true" class="bi bi-arrow-right ms-2"></i
+          ></a>
+        </div>
+        <div class="journey-steps">
+          <article>
+            <span>01</span>
+            <div>
+              <h3>Chọn điều bé cần</h3>
+              <p>Khám sức khỏe, tư vấn hay một buổi Spa thư giãn.</p>
+            </div>
+            <i aria-hidden="true" class="bi bi-heart"></i>
+          </article>
+          <article>
+            <span>02</span>
+            <div>
+              <h3>Hẹn giờ bạn thuận tiện</h3>
+              <p>Xem khung giờ còn trống và chọn bác sĩ phù hợp.</p>
+            </div>
+            <i aria-hidden="true" class="bi bi-calendar2-week"></i>
+          </article>
+          <article>
+            <span>03</span>
+            <div>
+              <h3>Ghé chơi, được chăm sóc</h3>
+              <p>Nhân viên tiếp nhận, bác sĩ thăm khám và hướng dẫn.</p>
+            </div>
+            <i aria-hidden="true" class="bi bi-bandaid"></i>
+          </article>
+          <article>
+            <span>04</span>
+            <div>
+              <h3>Đồng hành sau buổi hẹn</h3>
+              <p>Xem bệnh án đã hoàn thiện và ngày hẹn tái khám.</p>
+            </div>
+            <i aria-hidden="true" class="bi bi-journal-check"></i>
+          </article>
+        </div>
+      </div>
+      <div class="home-section">
+        <div class="section-heading" data-reveal>
+          <div>
+            <span class="eyebrow">GẶP NGƯỜI ĐỒNG HÀNH</span>
+            <h2>Bàn tay tận tâm.<br />Chuyên môn vững vàng.</h2>
+          </div>
+          <p class="section-aside">
+            Chọn bác sĩ, xem lịch làm việc<br />và hẹn buổi khám cho bé.
+          </p>
+        </div>
+        <div class="doctor-editorial-grid">
+          <article
+            th:each="doctor, iter : ${doctors}"
+            class="doctor-editorial"
+            data-reveal
+          >
+            <div
+              class="doctor-monogram"
+              th:classappend="${iter.even ? 'mint' : 'peach'}"
+            >
+              <i aria-hidden="true" class="bi bi-person-heart"></i
+              ><span
+                th:text="${doctor.yearsOfExperience + ' năm kinh nghiệm'}"
+              ></span>
+            </div>
+            <div>
+              <span class="eyebrow">BÁC SĨ THÚ Y</span>
+              <h3 th:text="${doctor.user.fullName}"></h3>
+              <p th:text="${doctor.specialization}"></p>
+              <a class="text-link" th:href="@{/booking(doctorId=${doctor.id})}"
+                >Xem lịch bác sĩ
+                <i aria-hidden="true" class="bi bi-arrow-up-right"></i
+              ></a>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="care-closing" data-reveal>
+        <div>
+          <span class="eyebrow">THÊM MỘT NGÀY KHỎE, THÊM MỘT NGÀY VUI</span>
+          <h2>Một cuộc hẹn nhỏ.<br />Một sự quan tâm lớn.</h2>
+        </div>
+        <a href="/booking" class="btn btn-light btn-lg"
+          >Hẹn gặp Cún Cưng
+          <i aria-hidden="true" class="bi bi-arrow-up-right ms-3"></i></a
+        ><i class="bi bi-heart closing-heart" aria-hidden="true"></i>
+      </div>
+    </section>
+  </body>
+</html>
