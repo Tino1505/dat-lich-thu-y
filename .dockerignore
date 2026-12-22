@@ -1,0 +1,6 @@
+target
+release
+.git
+.env
+uploads
+node_modules

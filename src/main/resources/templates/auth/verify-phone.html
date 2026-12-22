@@ -1,0 +1,45 @@
+<!doctype html>
+<html
+  lang="vi"
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{layout/customer :: layout('Xác nhận liên hệ', ~{::section})}"
+>
+  <body>
+    <section>
+      <div class="page-heading">
+        <span class="eyebrow">TÀI KHOẢN CỦA BẠN</span>
+        <h1>Xác nhận liên hệ</h1>
+        <p>Số điện thoại giúp phòng khám liên hệ khi lịch hẹn thay đổi.</p>
+      </div>
+      <div class="card p-4">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <span class="eyebrow">SỐ ĐIỆN THOẠI</span>
+            <h2 th:text="${user.phone ?: 'Chưa cập nhật'}"></h2>
+            <p th:if="${user.phoneVerified}" class="text-success">
+              <i aria-hidden="true" class="bi bi-patch-check-fill"></i> Đã xác
+              nhận
+            </p>
+            <p th:unless="${user.phoneVerified}">
+              Mang thông tin liên hệ đến quầy để nhân viên xác nhận. Sau đó bạn
+              có thể đặt lịch và mua hàng trực tuyến.
+            </p>
+            <a href="/account/profile" class="text-link"
+              >Cập nhật hồ sơ
+              <i aria-hidden="true" class="bi bi-arrow-right"></i
+            ></a>
+          </div>
+          <div class="col-md-6" th:unless="${user.phoneVerified}">
+            <div class="soft-panel">
+              <h3>Xác nhận tại quầy</h3>
+              <p class="small mb-0">
+                Nhân viên đối chiếu số điện thoại và lưu xác nhận vào hồ sơ. Sau
+                khi xác nhận, bạn có thể đặt lịch và mua hàng trực tuyến.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

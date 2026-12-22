@@ -1,0 +1,15 @@
+{
+  "member": "Bùi Thành Đạt (2410060219)",
+  "branch": "feature/admin-deploy",
+  "tests": 44,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "suites": [
+    "ArchitectureTest (3)",
+    "SecurityAccessTest (41)"
+  ],
+  "command": ".\\mvnw.cmd -B -ntp test -Dtest=SecurityAccessTest,ArchitectureTest",
+  "build": "SUCCESS",
+  "date": "2026-12-17"
+}

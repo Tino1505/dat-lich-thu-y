@@ -1,0 +1,52 @@
+Nguồn	Thao tác	Đích quan sát	Ảnh trong thư mục prototype của báo cáo
+6:2	Đặt lịch cho bé, giữa nút	6:1707	hero.jpg
+6:2	Mũi tên của nút giới thiệu	6:1707	arrow.jpg
+6:1707	Xác nhận đặt lịch	6:2529	success.jpg
+6:2529	Trang chủ	6:2	back.jpg
+6:2	Khám phá dịch vụ	6:429	explore.jpg
+6:429	Đặt lịch chăm sóc	6:1707	service-cta.jpg
+6:1707	Khám & Spa	6:429	services-nav.jpg
+6:429	Đăng nhập	6:1453	login.jpg
+6:1453	Đăng ký	6:1576	register.jpg
+6:1576	Hoàn tất Đăng ký	6:1453	register-done.jpg
+6:1453	Đăng nhập	12:909	login-done.jpg
+12:909	Đặt lịch trên menu	6:1707	signed-nav.jpg
+12:909	Đặt lịch cho bé	6:1707	signed-hero-ok.jpg
+6:1707	Logo	6:2	logo.jpg
+6:2	Cửa hàng	6:663	shop.jpg
+6:663	Trang chủ	6:2	shopback.jpg
+6:2	Thú cưng	6:1065	pets.jpg
+6:1065	Trang chủ	6:2	petsback.jpg
+8:2245	Đặt lịch cho bé	8:2866	m-book.jpg
+8:2866	Đăng nhập để tự điền	8:3258	m-autofill.jpg
+8:3258	Đăng ký	52:1059	m-reg-ok.jpg
+52:1059	Hoàn tất Đăng ký	8:3258	m-done.jpg
+52:1059	Đăng nhập tại đây	8:3258	m-return.jpg
+8:3258	Đăng nhập	8:2245	m-home-ok.jpg
+8:2245	Khám phá dịch vụ	8:2649	m-explore.jpg
+8:2649	Đặt lịch chăm sóc	8:2866	m-cta-ok.jpg
+8:2866	Xem bảng dịch vụ	8:2649	m-price.jpg
+8:2649	Menu	12:1846	m-menu-serv.jpg
+12:1846	Đăng nhập	8:3258	m-nav-login.jpg
+8:2245	Mở menu	12:1846	menu-open.jpg
+12:1846	Đóng menu	8:2245	menu-close.jpg
+12:1846	Khám & Spa	8:2649	m-service.jpg
+12:1846	Cửa hàng	8:3364	m-shop.jpg
+8:3364	Logo	8:2245	m-brand.jpg
+12:1846	Thú cưng	66:136	m-pet-link.jpg
+12:1846	Đặt lịch trên menu	8:2866	m-book-menu.jpg
+8:2866	Logo	8:2245	m-logo-home.jpg
+12:1846	Đặt lịch cho bé	8:2866	m-expanded-book.jpg
+12:1846	Khám phá dịch vụ	8:2649	m-expanded-service.jpg
+8:2649	Thẻ Khám da liễu, mở mẫu chung	8:2866	m-card.jpg
+12:1846	Trang chủ	8:2245	m-home-link.jpg
+12:909	Mũi tên sau đăng nhập	6:1707	signed-arrow.jpg
+6:1707	Đăng nhập để tự điền	6:1453	autofill-desktop.jpg
+12:909	Đăng xuất	6:2	logout.jpg
+6:2	Đặt lịch trên menu	6:1707	top-book.jpg
+6:1707	Xem bảng dịch vụ	6:429	service-table.jpg
+6:429	Thẻ dịch vụ đầu tiên	6:1707	service-card.jpg
+66:136	Giỏ hàng Corgi	8:3258	corgi-login.jpg
+66:136	Giỏ hàng Poodle	8:3258	poodle-login.jpg
+66:136	Logo	8:2245	pets-home.jpg
+66:136	Mở menu	12:1846	pets-menu.jpg
