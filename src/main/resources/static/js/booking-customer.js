@@ -7,10 +7,13 @@ document.addEventListener("DOMContentLoaded", function () {
     document.querySelector(".booking-shell").dataset.phoneVerified === "true";
 
   const bookingForm = document.getElementById("bookingSubmitForm");
+
   const bookingStepPanels = document.querySelectorAll("[data-booking-step]");
   const bookingStepIndicators = document.querySelectorAll(
     "[data-booking-step-indicator]",
   );
+
+
   const hiddenServiceId = document.getElementById("hiddenServiceId");
   const hiddenDoctorId = document.getElementById("hiddenDoctorId");
   const hiddenBookingDate = document.getElementById("hiddenBookingDate");
@@ -98,7 +101,10 @@ document.addEventListener("DOMContentLoaded", function () {
     tabBtnMedical && tabBtnMedical.classList.contains("active")
       ? "MEDICAL"
       : "SERVICE";
+
   let activeBookingStep = 1;
+
+
   let isSubmitting = false;
 
   function formatVnd(amount) {
@@ -368,6 +374,7 @@ document.addEventListener("DOMContentLoaded", function () {
     confirmBookingBtn.disabled = isSubmitting;
   }
 
+
   function showBookingStep(step, shouldScroll) {
     activeBookingStep = step;
     bookingStepPanels.forEach((panel) => {
@@ -478,6 +485,8 @@ document.addEventListener("DOMContentLoaded", function () {
     if (clientValidationAlert) clientValidationAlert.classList.add("d-none");
     return true;
   }
+
+
 
   function selectSlot(timeVal, rangeText) {
     if (hiddenStartTime) hiddenStartTime.value = timeVal || "";
@@ -797,6 +806,7 @@ document.addEventListener("DOMContentLoaded", function () {
     updateCount();
   }
 
+
   document.querySelectorAll(".js-booking-next").forEach((button) => {
     button.addEventListener("click", () => {
       syncHiddenFieldsAndSummary();
@@ -830,10 +840,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (bookingForm) {
     bookingForm.addEventListener("submit", async (e) => {
+
+  if (bookingForm) {
+    bookingForm.addEventListener("submit", (e) => {
+
       if (isSubmitting) {
         e.preventDefault();
         return;
       }
+
 
       syncHiddenFieldsAndSummary();
       if (!validateBookingStep(4)) {
@@ -912,6 +927,80 @@ document.addEventListener("DOMContentLoaded", function () {
         );
         if (responseStatus === 409) fetchAvailableSlots();
       }
+
+      [
+        groomingServiceSelect,
+        specialtySelect,
+        doctorSelect,
+        vetServiceSelect,
+        bookingDateInput,
+      ].forEach((el) => {
+        if (el) el.classList.remove("is-invalid");
+      });
+
+      const errors = [];
+      if (!PHONE_VERIFIED) {
+        errors.push(
+          "Vui lòng xác thực số điện thoại bằng mã OTP trước khi đặt lịch.",
+        );
+      }
+      if (activeTab === "MEDICAL") {
+        if (!specialtySelect || !specialtySelect.value) {
+          errors.push("Vui lòng chọn chuyên khoa khám.");
+          if (specialtySelect) specialtySelect.classList.add("is-invalid");
+        }
+        if (!hiddenDoctorId || !hiddenDoctorId.value) {
+          errors.push("Vui lòng chọn bác sĩ khám phụ trách.");
+          if (doctorSelect) doctorSelect.classList.add("is-invalid");
+        }
+        if (!hiddenServiceId || !hiddenServiceId.value) {
+          errors.push("Vui lòng chọn dịch vụ khám bệnh.");
+          if (vetServiceSelect) vetServiceSelect.classList.add("is-invalid");
+        }
+      } else {
+        if (!hiddenServiceId || !hiddenServiceId.value) {
+          errors.push("Vui lòng chọn tên dịch vụ.");
+          if (groomingServiceSelect)
+            groomingServiceSelect.classList.add("is-invalid");
+        }
+      }
+      if (!hiddenBookingDate || !hiddenBookingDate.value) {
+        errors.push("Vui lòng chọn ngày hẹn.");
+        if (bookingDateInput) bookingDateInput.classList.add("is-invalid");
+      }
+      if (!hiddenStartTime || !hiddenStartTime.value) {
+        errors.push("Vui lòng chọn khung giờ còn trống.");
+      }
+      if (!hiddenPetId || !hiddenPetId.value) {
+        errors.push("Vui lòng chọn thú cưng của bạn.");
+      }
+
+      if (errors.length > 0) {
+        e.preventDefault();
+        if (clientValidationAlert) {
+          const items = errors.map((msg) => `<li>${msg}</li>`).join("");
+          clientValidationAlert.innerHTML = `
+                                <div class="fw-bold mb-1">
+                                    <i class="bi bi-exclamation-octagon-fill me-1"></i>Vui lòng điền đầy đủ các thông tin bắt buộc:
+                                </div>
+                                <ul class="mb-0 ps-3">${items}</ul>
+                            `;
+          clientValidationAlert.classList.remove("d-none");
+          clientValidationAlert.scrollIntoView({
+            behavior: "smooth",
+            block: "center",
+          });
+        }
+        return;
+      }
+
+      if (clientValidationAlert) clientValidationAlert.classList.add("d-none");
+      isSubmitting = true;
+      if (confirmBookingBtn) confirmBookingBtn.disabled = true;
+      if (confirmBtnSpinner) confirmBtnSpinner.classList.remove("d-none");
+      if (confirmBtnIcon) confirmBtnIcon.classList.add("d-none");
+      if (confirmBtnText) confirmBtnText.textContent = "ĐANG XỬ LÝ...";
+
     });
   }
 
@@ -923,7 +1012,10 @@ document.addEventListener("DOMContentLoaded", function () {
   );
   bindSlotButtons();
   updateQuickDateHighlight(getCurrentDate());
+
   showBookingStep(1, false);
+
+
 
   const activeSlotBtn = document.querySelector(".js-slot-btn.slot-selected");
   if (activeSlotBtn && summaryTimeDisplay) {
