@@ -1,0 +1,19 @@
+{
+  "member": "Đỗ Tấn Phúc (2410060290)",
+  "branch": "feature/booking",
+  "tests": 30,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "suites": [
+    "AppointmentServiceTest (5)",
+    "ResourceCapacityPolicyTest (4)",
+    "BookingFlowIntegrationTest (12)",
+    "ConcurrentBookingTest (2)",
+    "RescheduleRollbackTest (1)",
+    "BookingApiControllerTest (6)"
+  ],
+  "command": ".\\mvnw.cmd -B -ntp test -Dtest=com.cuncung.scheduling.**",
+  "build": "SUCCESS",
+  "date": "2026-12-17"
+}
