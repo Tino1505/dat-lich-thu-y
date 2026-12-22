@@ -1,0 +1,19 @@
+{
+  "member": "Võ Nguyễn Cẩm Ty (2410060278)",
+  "branch": "feature/customer-docker",
+  "tests": 17,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "suites": [
+    "OrderServiceTest (5)",
+    "PromotionServiceTest (6)",
+    "StockConcurrencyTest (1)",
+    "OrderCancellationConcurrencyTest (1)",
+    "AdminPetListingControllerTest (3)",
+    "ProductionOtpTest (1)"
+  ],
+  "command": ".\\mvnw.cmd -B -ntp test -Dtest=com.cuncung.commerce.**,ProductionOtpTest",
+  "build": "SUCCESS",
+  "date": "2026-12-17"
+}
