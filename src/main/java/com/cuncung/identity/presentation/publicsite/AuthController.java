@@ -49,7 +49,7 @@ public class AuthController {
       authService.registerCustomer(registerRequest);
       redirectAttributes.addFlashAttribute(
           "successMessage",
-          "Đăng ký tài khoản thành công! Vui lòng đăng nhập và xác thực số điện thoại bằng mã OTP.");
+          "Đã tạo tài khoản. Đăng nhập và xác nhận số điện thoại tại quầy trước khi đặt lịch hoặc đặt hàng.");
       return "redirect:/login?registered=true";
     } catch (BusinessException ex) {
       model.addAttribute("errorMessage", ex.getMessage());

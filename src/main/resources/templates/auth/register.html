@@ -67,7 +67,7 @@
                   Lỗi SĐT
                 </div>
                 <div class="form-text small">
-                  Dùng để nhận mã OTP xác thực khi đặt hàng / đặt lịch khám.
+                  Dùng để liên hệ và xác nhận tại quầy trước khi đặt hàng hoặc đặt lịch.
                 </div>
               </div>
 
@@ -81,7 +81,7 @@
                   class="form-control"
                   th:field="*{password}"
                   th:classappend="${#fields.hasErrors('password') ? 'is-invalid' : ''}"
-                  placeholder="Tối thiểu 6 ký tự"
+                  placeholder="Tối thiểu 12 ký tự"
                 />
                 <div
                   class="invalid-feedback"

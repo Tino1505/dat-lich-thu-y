@@ -1,0 +1,15 @@
+{
+  "tests": 117,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "date": "2026-12-16",
+  "source": "cun-cung (bản đầy đủ local)",
+  "java": "21.0.8",
+  "command": "./mvnw -o -Dcuncung.build.directory=/private/tmp/cmp186-tin-build clean spotless:check verify",
+  "build": "SUCCESS",
+  "branch": "feature/public-ui",
+  "commit": "0220975f8d270ad3167c2f4fb05b06a5a32cb520",
+  "pr": "https://github.com/Tino1505/dat-lich-thu-y/pull/1",
+  "scope_note": "117 tests của bản local đầy đủ, không phải CI của PR chưa tích hợp"
+}

@@ -344,6 +344,23 @@ textarea {
   gap: 25px;
   align-items: center;
 }
+.hero-actions .btn-cuncung {
+  --bs-btn-active-bg: #34534f;
+  --bs-btn-active-border-color: #34534f;
+  --bs-btn-active-color: white;
+}
+.hero-actions .btn-cuncung:focus-visible {
+  outline: 3px solid var(--forest);
+  outline-offset: 4px;
+  background-color: var(--forest);
+  color: white;
+}
+.hero-actions .btn-cuncung:active {
+  background-color: #34534f;
+  border-color: #34534f;
+  color: white;
+  box-shadow: none;
+}
 .hero-actions .btn i {
   margin-left: 24px;
 }
@@ -1549,6 +1566,20 @@ textarea {
   }
 }
 @media (max-width: 575px) {
+  .pet-catalog .pet-card {
+    max-width: 350px;
+    margin-inline: auto;
+  }
+  .pet-catalog .pet-card-title {
+    overflow-wrap: anywhere;
+  }
+  .pet-catalog :is(input, select, button) {
+    min-height: 44px;
+    font-size: 16px;
+  }
+  .pet-catalog .pet-card button {
+    min-width: 44px;
+  }
   body {
     font-size: 13px;
   }
@@ -1892,6 +1923,9 @@ textarea {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .hero-actions .btn:is(:hover, :active) {
+    transform: none;
+  }
   html {
     scroll-behavior: auto;
   }
@@ -1986,4 +2020,14 @@ textarea {
     flex-wrap: wrap;
     max-width: 100%;
   }
+}
+
+.text-danger {
+  color: #b32738 !important;
+}
+.text-info {
+  color: #08738a !important;
+}
+code {
+  color: #9b205f;
 }

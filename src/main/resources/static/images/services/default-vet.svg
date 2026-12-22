@@ -4,4 +4,3 @@
   <circle cx="200" cy="125" r="36" fill="#176B50"/>
   <path d="M200 105 V145 M180 125 H220" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
 </svg>
-
