@@ -58,3 +58,14 @@ jobs:
             ${{ secrets.DOCKERHUB_USERNAME }}/cun-cung:latest
             ${{ secrets.DOCKERHUB_USERNAME }}/cun-cung:v1.0.0
             ${{ secrets.DOCKERHUB_USERNAME }}/cun-cung:sha-${{ github.sha }}
+
+      - name: Trigger Render deploy (Deploy Hook)
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
+            echo "::notice::Secret RENDER_DEPLOY_HOOK_URL chưa được cấu hình - bỏ qua bước deploy Render."
+            exit 0
+          fi
+          curl -fsS -X POST "$RENDER_DEPLOY_HOOK_URL" -o /dev/null
+          echo "Đã gửi yêu cầu deploy tới Render; Render sẽ kéo lại image v1.0.0 từ Docker Hub."
