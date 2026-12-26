@@ -103,13 +103,13 @@
         <div class="d-flex flex-wrap align-items-center gap-3 small mb-3">
           <span
             ><span
-              class="badge bg-success-subtle text-success border border-success me-1"
+              class="badge bg-success-subtle text-success-emphasis border border-success me-1"
               >&nbsp;</span
             >Còn trống (AVAILABLE)</span
           >
           <span
             ><span
-              class="badge bg-danger-subtle text-danger border border-danger me-1"
+              class="badge bg-danger-subtle text-danger-emphasis border border-danger me-1"
               >&nbsp;</span
             >Đã có lịch khám (BOOKED)</span
           >
@@ -130,8 +130,8 @@
             <div class="col-6 col-sm-4 col-md-3 col-xl-2">
               <div
                 class="p-2 rounded-3 border text-center small h-100"
-                th:classappend="${slot.available ? 'bg-success-subtle border-success text-success'
-                             : (#strings.contains(slot.reason, 'Đã có lịch') ? 'bg-danger-subtle border-danger text-danger'
+                th:classappend="${slot.available ? 'bg-success-subtle border-success text-success-emphasis'
+                             : (#strings.contains(slot.reason, 'Đã có lịch') ? 'bg-danger-subtle border-danger text-danger-emphasis'
                              : 'bg-light text-muted')}"
               >
                 <div class="fw-bold font-monospace">

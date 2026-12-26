@@ -840,10 +840,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (bookingForm) {
     bookingForm.addEventListener("submit", async (e) => {
-
-  if (bookingForm) {
-    bookingForm.addEventListener("submit", (e) => {
-
       if (isSubmitting) {
         e.preventDefault();
         return;
