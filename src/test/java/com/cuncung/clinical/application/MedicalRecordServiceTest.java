@@ -12,6 +12,7 @@ import com.cuncung.customer.domain.Pet;
 import com.cuncung.customer.infrastructure.persistence.PetRepository;
 import com.cuncung.platform.application.AuditService;
 import com.cuncung.platform.application.CodeGenerator;
+import com.cuncung.platform.error.AccessDeniedBusinessException;
 import com.cuncung.platform.error.BusinessException;
 import com.cuncung.scheduling.domain.Appointment;
 import com.cuncung.scheduling.domain.AppointmentStatus;
@@ -114,6 +115,39 @@ class MedicalRecordServiceTest {
     assertThatThrownBy(() -> medicalRecordService.saveOrUpdateByDoctor(12L, 1L, req))
         .isInstanceOf(BusinessException.class)
         .hasMessageContaining("bắt đầu khám");
+  }
+
+  @Test
+  @DisplayName("Bác sĩ B không được lập bệnh án cho lịch khám phân công cho bác sĩ A")
+  void doctorCannotWriteRecordOfAnotherDoctorsAppointment() {
+    Long doctorA = 1L;
+    Long doctorB = 2L;
+    Appointment apt = vetAppointment(13L, doctorA, AppointmentStatus.IN_PROGRESS);
+    when(locks.lockForUpdate(13L)).thenReturn(apt);
+
+    MedicalRecordRequest req = new MedicalRecordRequest();
+    req.setSymptoms("Test");
+    req.setDiagnosis("Test");
+
+    assertThatThrownBy(() -> medicalRecordService.saveOrUpdateByDoctor(13L, doctorB, req))
+        .isInstanceOf(AccessDeniedBusinessException.class)
+        .hasMessageContaining("phân công");
+    org.mockito.Mockito.verify(medicalRecordRepository, org.mockito.Mockito.never())
+        .save(any(MedicalRecord.class));
+  }
+
+  @Test
+  @DisplayName("Bác sĩ B không được chốt bệnh án thuộc lịch khám của bác sĩ A")
+  void doctorCannotFinalizeRecordOfAnotherDoctorsAppointment() {
+    Long doctorA = 1L;
+    Long doctorB = 2L;
+    Appointment apt = vetAppointment(14L, doctorA, AppointmentStatus.IN_PROGRESS);
+    when(locks.lockForUpdate(14L)).thenReturn(apt);
+
+    assertThatThrownBy(() -> medicalRecordService.finalizeByDoctor(14L, doctorB))
+        .isInstanceOf(AccessDeniedBusinessException.class)
+        .hasMessageContaining("phân công");
+    assertThat(apt.getStatus()).isEqualTo(AppointmentStatus.IN_PROGRESS);
   }
 
   private Appointment vetAppointment(Long id, Long doctorId, AppointmentStatus status) {

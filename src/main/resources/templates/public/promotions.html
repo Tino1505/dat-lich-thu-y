@@ -15,7 +15,16 @@
         </p>
       </div>
 
-      <div class="row g-4">
+      <div
+        class="card border-0 shadow-sm"
+        th:if="${#lists.isEmpty(promotions)}"
+      >
+        <div
+          th:replace="~{layout/fragments/ui-components :: emptyState('bi-ticket-perforated', 'Hiện chưa có ưu đãi nào', 'Các chương trình khuyến mãi mới sẽ được cập nhật tại đây. Bạn quay lại sau nhé!')}"
+        ></div>
+      </div>
+
+      <div class="row g-4" th:unless="${#lists.isEmpty(promotions)}">
         <div class="col-md-4" th:each="promo : ${promotions}">
           <div
             class="card card-hover h-100 p-4 border-start border-4 border-warning"
