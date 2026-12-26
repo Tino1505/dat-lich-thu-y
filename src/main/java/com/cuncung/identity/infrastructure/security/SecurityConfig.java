@@ -60,7 +60,8 @@ public class SecurityConfig {
                         "/uploads/**",
                         "/favicon.ico",
                         "/actuator/health",
-                        "/actuator/health/**")
+                        "/actuator/health/**",
+                        "/actuator/info")
                     .permitAll()
                     .requestMatchers(
                         "/",

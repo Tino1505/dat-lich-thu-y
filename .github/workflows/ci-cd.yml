@@ -39,7 +39,9 @@ jobs:
     env:
       # Phiên bản phát hành của image. Tăng số này khi phát hành bản mới;
       # tag cũ (vd. v1.0.0) được giữ nguyên trên Docker Hub, không bị ghi đè.
-      IMAGE_VERSION: v1.1.1
+      IMAGE_VERSION: v1.1.2
+      # Link công khai của service trên Render, dùng để kiểm tra sau deploy.
+      RENDER_SERVICE_URL: https://cun-cung.onrender.com
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
@@ -58,6 +60,11 @@ jobs:
         with:
           context: .
           push: true
+          # Ghi phiên bản và commit vào image; app trả lại qua /actuator/info
+          # để bước kiểm tra biết Render đang chạy đúng bản vừa build.
+          build-args: |
+            APP_VERSION=${{ env.IMAGE_VERSION }}
+            GIT_SHA=${{ github.sha }}
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/cun-cung:latest
             ${{ secrets.DOCKERHUB_USERNAME }}/cun-cung:${{ env.IMAGE_VERSION }}
@@ -67,9 +74,30 @@ jobs:
         env:
           RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
         run: |
+          # Thiếu secret là cấu hình deploy chưa hoàn chỉnh: cho job thất bại thay vì bỏ qua.
           if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
-            echo "::notice::Secret RENDER_DEPLOY_HOOK_URL chưa được cấu hình - bỏ qua bước deploy Render."
-            exit 0
+            echo "::error::Thiếu secret RENDER_DEPLOY_HOOK_URL - không thể deploy lên Render."
+            exit 1
           fi
-          curl -fsS -X POST "$RENDER_DEPLOY_HOOK_URL" -o /dev/null
+          curl --fail --silent --show-error -X POST "$RENDER_DEPLOY_HOOK_URL" -o /dev/null
           echo "Đã gửi yêu cầu deploy tới Render; Render sẽ kéo image mới (tag latest = $IMAGE_VERSION) từ Docker Hub."
+
+      - name: Verify deployment on Render (commit + health)
+        run: |
+          # Bản cũ vẫn trả UP trong lúc Render thay container, nên chỉ coi là
+          # deploy xong khi /actuator/info trả đúng commit của lần chạy này.
+          for attempt in $(seq 1 60); do
+            info=$(curl --silent --max-time 20 "$RENDER_SERVICE_URL/actuator/info" || true)
+            if echo "$info" | grep -q "\"commit\":\"$GITHUB_SHA\""; then
+              echo "Render đang chạy commit $GITHUB_SHA (lần thử $attempt): $info"
+              health=$(curl --fail --silent --show-error --max-time 20 "$RENDER_SERVICE_URL/actuator/health")
+              echo "Health: $health"
+              echo "$health" | grep -q '"status":"UP"' || { echo "::error::Health check không UP"; exit 1; }
+              echo "::notice::Deploy $IMAGE_VERSION ($GITHUB_SHA) lên Render thành công, health UP."
+              exit 0
+            fi
+            echo "Lần thử $attempt/60: Render chưa chạy bản mới (info: ${info:-không phản hồi}), chờ 10 giây..."
+            sleep 10
+          done
+          echo "::error::Sau 10 phút Render vẫn chưa chạy commit $GITHUB_SHA."
+          exit 1
