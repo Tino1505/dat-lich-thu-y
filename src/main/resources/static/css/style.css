@@ -631,6 +631,62 @@ main {
   flex-shrink: 0;
 }
 
+.booking-stepper {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.booking-stepper li {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #e5eae6;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #5f6f6a;
+  font-size: 0.9rem;
+}
+
+.booking-stepper li span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background-color: var(--cc-mint-soft);
+  color: var(--cc-primary-dark);
+  font-weight: 700;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.booking-stepper li[aria-current="step"] {
+  border-color: var(--cc-primary);
+  color: var(--cc-primary-dark);
+}
+
+.booking-stepper li[aria-current="step"] span,
+.booking-stepper li.is-complete span {
+  background-color: var(--cc-primary);
+  color: #ffffff;
+}
+
+@media (max-width: 575.98px) {
+  .booking-stepper li strong {
+    display: none;
+  }
+
+  .booking-stepper li {
+    justify-content: center;
+  }
+}
+
 .booking-section-card {
   background-color: #ffffff;
   border: 1px solid #e5eae6;
