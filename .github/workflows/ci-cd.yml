@@ -36,6 +36,10 @@ jobs:
     needs: build-and-test
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    env:
+      # Phiên bản phát hành của image. Tăng số này khi phát hành bản mới;
+      # tag cũ (vd. v1.0.0) được giữ nguyên trên Docker Hub, không bị ghi đè.
+      IMAGE_VERSION: v1.1.0
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
@@ -56,7 +60,7 @@ jobs:
           push: true
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/cun-cung:latest
-            ${{ secrets.DOCKERHUB_USERNAME }}/cun-cung:v1.0.0
+            ${{ secrets.DOCKERHUB_USERNAME }}/cun-cung:${{ env.IMAGE_VERSION }}
             ${{ secrets.DOCKERHUB_USERNAME }}/cun-cung:sha-${{ github.sha }}
 
       - name: Trigger Render deploy (Deploy Hook)
@@ -68,4 +72,4 @@ jobs:
             exit 0
           fi
           curl -fsS -X POST "$RENDER_DEPLOY_HOOK_URL" -o /dev/null
-          echo "Đã gửi yêu cầu deploy tới Render; Render sẽ kéo lại image v1.0.0 từ Docker Hub."
+          echo "Đã gửi yêu cầu deploy tới Render; Render sẽ kéo image mới (tag latest = $IMAGE_VERSION) từ Docker Hub."
