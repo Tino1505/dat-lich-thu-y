@@ -39,7 +39,7 @@ jobs:
     env:
       # Phiên bản phát hành của image. Tăng số này khi phát hành bản mới;
       # tag cũ (vd. v1.0.0) được giữ nguyên trên Docker Hub, không bị ghi đè.
-      IMAGE_VERSION: v1.1.0
+      IMAGE_VERSION: v1.1.1
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
